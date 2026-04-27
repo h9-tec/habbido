@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anti-Hype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Habbido</span>
+      </div>
+      <div class="status" id="backend-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-label">checking…</span>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-value" id="stat-hype">0</span>
+        <span class="stat-label">collapsed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-safe">0</span>
+        <span class="stat-label">passed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-source">—</span>
+        <span class="stat-label">last source</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label class="toggle">
+        <input type="checkbox" id="hideHype" />
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-text">Hide hype posts</span>
+      </label>
+
+      <fieldset>
+        <legend>Sensitivity</legend>
+        <div class="segmented" id="sensitivity-group">
+          <button type="button" data-value="strict">Strict</button>
+          <button type="button" data-value="balanced">Balanced</button>
+          <button type="button" data-value="lenient">Lenient</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="rescan" class="primary">Re-scan this tab</button>
+      <button type="button" id="open-options" class="ghost">Settings</button>
+    </section>
+
+    <footer>
+      <span id="footer-text">v0.2.0</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

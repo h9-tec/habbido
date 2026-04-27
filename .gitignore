@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+dist/
+build/
+
+# Env files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / IDE
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Misc
+*.tmp

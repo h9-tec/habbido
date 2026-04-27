@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: syntax + manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax-check extension JS
+        run: |
+          for f in src/*.js; do node --check "$f"; done
+
+      - name: Syntax-check backend JS
+        run: |
+          for f in backend/*.js; do node --check "$f"; done
+
+      - name: Validate manifest.json + package.json
+        run: |
+          python3 -c "import json; json.load(open('manifest.json'))"
+          python3 -c "import json; json.load(open('backend/package.json'))"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci --ignore-scripts
+
+      - name: Smoke-test rule classifier
+        run: |
+          node --input-type=module -e "
+          import { classifyRule } from './src/rules.js';
+          const cases = [
+            ['AGI is inevitable. 10x revolutionary breakthrough. Trust me.', 'HYPE'],
+            ['Pilot evaluation across 1,200 customer queries; trade-offs in our paper.', 'SAFE']
+          ];
+          let fail = 0;
+          for (const [text, expect] of cases) {
+            const r = classifyRule(text, 'balanced');
+            if (r.label !== expect) { fail++; console.error('FAIL:', text, '->', r.label, 'expected', expect); }
+          }
+          process.exit(fail);
+          "

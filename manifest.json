@@ -1,0 +1,36 @@
+{
+  "name": "Habbido — هبيدو",
+  "description": "خاتم الهبد for your LinkedIn feed. Detects AI hype and stamps it with the official seal of the Supreme Authority of Habad.",
+  "version": "0.2.0",
+  "manifest_version": 3,
+  "permissions": ["storage", "webNavigation"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "background": {
+    "service_worker": "src/service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["src/content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Anti-Hype LinkedIn Filter",
+    "default_popup": "src/popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*"],
+      "matches": ["https://www.linkedin.com/*"]
+    }
+  ]
+}

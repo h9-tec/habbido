@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habbido — Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Habbido — هبيدو</p>
+        <h1>LinkedIn feed without the AI sermon.</h1>
+        <p class="lede">Choose how this extension handles posts that smell like AI hype.</p>
+      </header>
+
+      <form id="settings-form">
+        <section class="row">
+          <label for="hideHype" class="toggle-label">
+            <input type="checkbox" id="hideHype" name="hideHype" />
+            <span>Hide hype posts automatically</span>
+          </label>
+          <p class="hint">Detected posts are dimmed with a reveal button you can click any time.</p>
+        </section>
+
+        <section>
+          <fieldset>
+            <legend>Sensitivity</legend>
+            <label class="radio-row">
+              <input type="radio" name="sensitivity" value="strict" />
+              <span><strong>Strict</strong> &mdash; catch more, accept some false positives</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="sensitivity" value="balanced" checked />
+              <span><strong>Balanced</strong> &mdash; the default starting point</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="sensitivity" value="lenient" />
+              <span><strong>Lenient</strong> &mdash; only obvious hype</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <div class="actions">
+          <button type="submit">Save settings</button>
+          <div id="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
